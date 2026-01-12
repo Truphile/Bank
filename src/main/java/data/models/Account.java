@@ -1,5 +1,6 @@
 package data.models;
 
+import exception.InsufficientFundsException;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -13,6 +14,7 @@ public class Account {
     private final String nuban;
     private final Bank bank;
     private String pinHash;
+    @Min(value)
     private BigDecimal balance =  BigDecimal.ZERO;
 
 
@@ -22,6 +24,17 @@ public class Account {
     }
 
     public void debit(BigDecimal amount) {
+        if (balance.compareTo(amount) <= 0) {
+            throw new InsufficientFundsException();
+        }
         balance = balance.subtract(amount);
+    }
+
+    public void setPin(String pin) {
+        this.pinHash = pin;
+    }
+
+    public boolean verifyPin(String pin) {
+        return this.pinHash.equals(pin);
     }
 }
