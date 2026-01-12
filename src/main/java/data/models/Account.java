@@ -16,4 +16,8 @@ public class Account {
     private BigDecimal balance =  BigDecimal.ZERO;
 
 
+    public void credit(BigDecimal amount) {
+        balance = balance.add(amount);
+
+    }
 }
