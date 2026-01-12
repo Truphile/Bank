@@ -1,4 +1,19 @@
 package data.models;
 
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+
+import java.math.BigDecimal;
+
+
+@Getter
+@RequiredArgsConstructor
 public class Account {
+
+    private final String nuban;
+    private final Bank bank;
+    private String pinHash;
+    private BigDecimal balance =  BigDecimal.ZERO;
+
+
 }
