@@ -14,7 +14,6 @@ public class Account {
     private final String nuban;
     private final Bank bank;
     private String pinHash;
-    @Min(value)
     private BigDecimal balance =  BigDecimal.ZERO;
 
 
@@ -25,7 +24,7 @@ public class Account {
 
     public void debit(BigDecimal amount) {
         if (balance.compareTo(amount) <= 0) {
-            throw new InsufficientFundsException();
+            throw new InsufficientFundsException("Insufficient Funds");
         }
         balance = balance.subtract(amount);
     }
