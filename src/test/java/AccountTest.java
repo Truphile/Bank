@@ -38,4 +38,12 @@ public class AccountTest {
         account.setPin("1235");
         assertTrue(account.verifyPin("1235"));
     }
+
+    @Test
+    public void verifyPin_WrongPinReturnsFalse_Test() {
+        Account account = new Account("1",new Bank("011","FB"));
+        account.setPin("1235");
+        assertFalse(account.verifyPin("0419"));
+
+    }
 }
